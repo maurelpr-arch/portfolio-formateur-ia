@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pierre Maurel — Formateur IA</title>
+<meta name="description" content="Pierre Maurel, formateur IA générative, media training et communication numérique : compétences, panorama des assistants IA, réalisations.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website"><meta property="og:title" content="Pierre Maurel — Formateur IA"><meta property="og:description" content="Formation à l'IA générative, media training, animation, pédagogie, communication."><meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2315B3A5'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='800' text-anchor='middle' fill='white'%3EPM%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Public Sans';font-weight:400;font-display:swap;src:url(fonts/public-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Public Sans';font-weight:500;font-display:swap;src:url(fonts/public-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Public Sans';font-weight:600;font-display:swap;src:url(fonts/public-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Public Sans';font-weight:700;font-display:swap;src:url(fonts/public-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Public Sans';font-weight:800;font-display:swap;src:url(fonts/public-sans-latin-800-normal.woff2) format('woff2')}
+:root{
+  --bg:#fff; --ink:#16151A;
+  --coral:#FF5A4E; --sun:#FFC233; --blue:#2E5BFF; --green:#12A37F; --violet:#7C4DFF; --pink:#FF9BBE; --sky:#7FD1FF;
+  --gap:10px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Public Sans',system-ui,sans-serif;line-height:1.5}
+h1,h2,h3,.serif{font-family:'Public Sans',system-ui,sans-serif}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+
+/* En-tête */
+header.top{position:sticky;top:0;z-index:20;background:rgba(245,240,230,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+.bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 20px}
+.brand{font-family:'Public Sans',system-ui,sans-serif;font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--ink);white-space:nowrap}
+.brand span{color:var(--coral)}
+.search{position:relative}
+.search input{font:500 .9rem 'Public Sans';border:2px solid var(--ink);border-radius:99px;padding:7px 14px;width:200px;background:#fff}
+.search input:focus{outline:3px solid var(--sun)}
+
+/* Héro */
+.hero{padding:44px 20px 26px}
+.hero h1{font-size:clamp(2.2rem,6vw,4.6rem);line-height:1.02;font-weight:800;max-width:15ch}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--sun) 62%)}
+.hero p{margin-top:16px;max-width:60ch;font-size:1.1rem}
+.status{margin:18px 0 14px;font-size:.9rem;font-weight:600;display:flex;gap:12px;align-items:center}
+.status button{font:600 .8rem 'Public Sans';background:none;border:none;text-decoration:underline;cursor:pointer;color:var(--ink)}
+
+/* Mosaïque */
+#mosaic{display:grid;gap:var(--gap);grid-template-columns:repeat(var(--cols),1fr);grid-auto-rows:var(--u);grid-auto-flow:dense;padding-bottom:50px}
+.tile{perspective:1100px;position:relative;grid-column:span 1;grid-row:span 1;animation:pop .35s ease both}
+.tile.w{grid-column:span 2}.tile.t{grid-row:span 2}.tile.b{grid-column:span 2;grid-row:span 2}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.tile.out{animation:out .25s ease forwards}
+@keyframes out{to{opacity:0;transform:scale(.8)}}
+.flip{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1);text-align:left;font:inherit;color:inherit;border-radius:6px}
+.tile.flipped .flip{transform:rotateY(180deg)}
+@media (hover:hover){.tile:hover .flip{transform:rotateY(180deg)}}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;overflow:hidden;padding:clamp(10px,1.3vw,18px);display:flex;flex-direction:column;justify-content:flex-end}
+.front{background:var(--c);color:var(--fg,#fff)}
+.front::before{content:"";position:absolute;inset:0;background:var(--pat);opacity:.9;pointer-events:none}
+.front>*{position:relative}
+.front h3{font-size:clamp(.95rem,1.5vw,1.45rem);line-height:1.12;font-weight:800}
+.b .front h3{font-size:clamp(1.4rem,2.6vw,2.4rem)}
+.kicker{font:600 .68rem 'Public Sans';letter-spacing:.09em;text-transform:uppercase;opacity:.85;margin-bottom:6px}
+.letter{position:absolute!important;top:-.12em;right:.02em;font:800 clamp(5rem,13vw,11rem)/1 'Public Sans',system-ui,sans-serif;opacity:.22;pointer-events:none;user-select:none}
+.b .letter{font-size:clamp(9rem,24vw,20rem)}
+.hasimg .front{background-size:cover;background-position:center;color:#fff;border-bottom:6px solid var(--c)}
+.hasimg .front::before{background:linear-gradient(to top,rgba(10,10,14,.82) 0%,rgba(10,10,14,.35) 45%,transparent 75%)!important}
+.hasimg .kicker{align-self:flex-start;background:var(--c);color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;opacity:1}
+.tile.fit .front{background-size:contain;background-repeat:no-repeat;background-position:top center;background-color:#F4F7FF}
+.tile.fit .front::before{background:linear-gradient(to top,rgba(10,10,14,.85) 0%,transparent 45%)!important}
+.tile:not(.hasimg) .front{background-color:var(--c)}
+.back{transform:rotateY(180deg);background:var(--ink);color:#fff;justify-content:space-between}
+.back p{font-size:clamp(.78rem,1vw,.95rem);line-height:1.4;overflow:hidden}
+.back .more{font:700 .8rem 'Public Sans';color:var(--ink);background:var(--c);align-self:flex-start;padding:6px 12px;border-radius:99px;margin-top:8px;cursor:pointer;border:0}
+.back .tags{font:600 .62rem 'Public Sans';letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
+.tile:focus-within .flip{outline:3px solid var(--blue);outline-offset:2px}
+/* motifs */
+.p1{--pat:radial-gradient(circle at 85% 15%,rgba(255,255,255,.28) 0 22%,transparent 23%)}
+.p2{--pat:repeating-linear-gradient(135deg,rgba(0,0,0,.08) 0 10px,transparent 10px 20px)}
+.p3{--pat:radial-gradient(rgba(0,0,0,.14) 2px,transparent 2.5px);background-size:auto}
+.p3::before{background-size:16px 16px!important}
+.p4{--pat:linear-gradient(160deg,rgba(255,255,255,.25),transparent 55%)}
+.p5{--pat:conic-gradient(from 200deg at 90% 100%,rgba(255,255,255,.3),transparent 25%)}
+.dark{--fg:var(--ink)}
+
+#empty{display:none;padding:60px 0;text-align:center;font-size:1.2rem}
+footer{background:var(--ink);color:#fff;padding:44px 0}
+footer h2{font-size:2rem}
+footer a{color:var(--sun)}
+
+
+/* Modale */
+dialog{border:3px solid var(--ink);border-radius:10px;max-width:640px;width:calc(100% - 32px);padding:0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(22,21,26,.6)}
+.m-head{padding:26px 28px 18px;background:var(--c);color:var(--fg,#fff)}
+.m-head h2{font-size:1.8rem;line-height:1.1}
+.m-body{padding:22px 28px 28px}
+.m-body p+p{margin-top:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.chips span{font:600 .72rem 'Public Sans';border:1.5px solid currentColor;padding:2px 9px;border-radius:99px}
+.close{float:right;font:700 1rem 'Public Sans';background:var(--ink);color:#fff;border:0;border-radius:99px;width:34px;height:34px;cursor:pointer}
+.note{margin-top:18px;font-size:.8rem;opacity:.65;border-top:1px dashed currentColor;padding-top:10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:640px){.search input{width:100%}.search{flex:1 1 100%}}
+
+.front::before{background:none!important}
+.tile:not(.hasimg) .front{background:var(--c)}
+.letter{position:absolute!important;inset:0;top:0;right:auto;display:flex;align-items:center;justify-content:center;font:600 clamp(3.2rem,7vw,6rem)/1 'Public Sans',system-ui,sans-serif;color:rgba(255,255,255,.92);opacity:1;padding-bottom:5rem}
+.tile.b .letter{font-size:clamp(9rem,20vw,16rem);padding-bottom:6rem}
+.hasimg .front{background-image:linear-gradient(to top,rgba(10,10,14,.82) 0%,rgba(10,10,14,.25) 45%,transparent 75%),linear-gradient(color-mix(in srgb,var(--c) 75%,#fff),color-mix(in srgb,var(--c) 75%,#fff)),var(--img);background-blend-mode:normal,color,normal;background-size:cover;background-position:center}
+.hasimg.raw .front{background-image:linear-gradient(to top,rgba(10,10,14,.82) 0%,rgba(10,10,14,.25) 45%,transparent 75%),var(--img);background-blend-mode:normal}
+.hasimg .front::before{display:none}
+.tile.fit .front{background-image:linear-gradient(to top,rgba(10,10,14,.88) 0%,transparent 40%),var(--img)!important;background-size:cover,contain!important;background-repeat:no-repeat!important;background-position:center,top center!important;background-color:#F4F7FF!important;background-blend-mode:normal!important}
+.hasimg .front{border-bottom:5px solid var(--c)}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.timeline{position:sticky;top:96px;max-height:calc(100vh - 116px);overflow-y:auto;padding:4px 6px 20px 0;scrollbar-width:thin;filter:grayscale(1)}
+.timeline h2{font-size:1.1rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px;font-family:'Public Sans',sans-serif;font-weight:700}
+.timeline ol{list-style:none;padding:0 0 0 18px;border-left:2px solid #16151A;margin:0}
+.timeline li{position:relative;margin:0 0 6px}
+.timeline li::before{content:"";position:absolute;left:-25px;top:14px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #16151A;transition:.2s}
+.timeline li.on::before{background:#16151A;transform:scale(1.25)}
+.timeline button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:8px 10px;border-radius:6px;border:1.5px solid transparent;transition:.15s}
+.timeline button:hover{border-color:#16151A;background:#fff}
+.timeline button:focus-visible{outline:3px solid #16151A;outline-offset:2px}
+.timeline li.on button{background:#16151A;color:#fff}
+.timeline .d{display:block;font:700 .72rem 'Public Sans';letter-spacing:.1em;text-transform:uppercase;opacity:.65}
+.timeline .t{display:block;font:600 .98rem/1.25 'Public Sans',system-ui,sans-serif;margin-top:2px}
+.timeline .o{display:block;font:400 .82rem/1.3 'Public Sans';margin-top:2px;opacity:.75}
+@media(max-width:640px){.layout{grid-template-columns:1fr}.timeline{position:static;max-height:none;overflow:visible;margin-top:10px}}
+@media(min-width:641px) and (max-width:1000px){.layout{grid-template-columns:minmax(0,1fr) 230px;gap:18px}.timeline .o{display:none}}
+
+body{background:#fff}
+.masthead{background:#0c0c0e;color:#fff}
+.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding:34px 20px 22px}
+.brand{font-family:'Public Sans',system-ui,sans-serif;font-weight:600;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1;letter-spacing:-.015em;text-decoration:none;color:#fff;text-transform:none}
+.brand span{color:#fff}
+.tag{margin-top:10px;font:italic 500 clamp(1rem,1.7vw,1.3rem)/1.3 'Public Sans',system-ui,sans-serif;color:#e8e4da;max-width:46ch}
+.search input{font:400 .9rem 'Public Sans',sans-serif;color:#fff;background:transparent;border:0;border-bottom:1px solid #8a877f;border-radius:0;padding:6px 2px;width:220px}
+.search input::placeholder{color:#a9a69d}
+.search input:focus{outline:0;border-bottom-color:#fff}
+.menubar{background:#fff;border-bottom:3px double #0c0c0e;position:sticky;top:0;z-index:20}
+.layout{padding-top:26px}
+.timeline{top:150px;max-height:calc(100vh - 170px)}
+.status{margin-top:0}
+dialog{background:#fff}
+.kicker,.hasimg .kicker{border-radius:2px!important}
+
+.strip{position:absolute;inset:0;display:grid;grid-template-columns:1.25fr 1fr;gap:0;background:#0c0c0e}
+.strip::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,14,.9) 0%,rgba(10,10,14,.2) 45%,transparent 70%)}
+.strip .big{background:url(img/portrait.jpg) center 18%/cover}
+.booth{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;padding:8px 8px 8px 6px;background:#0c0c0e}
+.booth i{background:#fff url(img/portrait.jpg) no-repeat;background-size:210%;border:3px solid #fff;display:block}
+.booth i:nth-child(1){background-position:46% 27%}
+.booth i:nth-child(2){background-position:52% 29%}
+.booth i:nth-child(3){background-position:49% 25%}
+.booth i:nth-child(4){background-position:50% 31%}
+.tile:has(.strip) .front{padding-top:0}
+.tile:has(.strip) .front>h3,.tile:has(.strip) .front>.kicker{position:relative;z-index:2}
+.tile:has(.strip) .kicker{background:#fff;color:#0c0c0e;align-self:flex-start;display:inline-block;padding:2px 8px;border-radius:2px}
+.hasimg.raw .front{background-image:linear-gradient(to top,rgba(10,10,14,.78) 0%,rgba(10,10,14,.2) 42%,transparent 68%),var(--img)!important;background-blend-mode:normal!important}
+
+
+h1,h2,h3,.brand,.tag,.timeline .t,.mo-t{font-variation-settings:'SOFT' 100,'WONK' 0}
+.brand{font-weight:600;letter-spacing:-.01em}
+.tile:not(.hasimg) .front{background:#E4E4DF!important;color:#0c0c0e!important;align-items:flex-start}
+.tile:not(.hasimg) .kicker{opacity:.8}
+.tile:not(.hasimg) .front::after{content:"Photo à venir";position:absolute;top:12px;left:12px;font:600 .62rem 'Public Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6b6a64;border:1.5px dashed #9a988f;padding:3px 7px}
+
+body,h1,h2,h3,.brand,.timeline .t,.timeline h2{font-family:'Public Sans',system-ui,sans-serif!important;font-variation-settings:normal!important}
+.mast{display:block;padding:30px 20px 24px}
+.mast h1.line{font:400 clamp(1.05rem,1.55vw,1.5rem)/1.3 'Public Sans',sans-serif;color:#e8e4da;margin:0;white-space:nowrap}
+.mast .brand{font:700 inherit;font-weight:700;font-size:1em;letter-spacing:-.01em;color:#fff}
+.mast .role{font-weight:400;font-style:normal}
+.kws{margin:14px 0 0;font:600 .72rem/1.6 'Public Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#bdb9ae;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center}
+.kws i{font-style:normal;color:#FFC233;font-size:1.3em;line-height:1}
+@media(max-width:560px){.mast h1.line{white-space:normal}}
+.menutop{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:12px}
+.menuhelp{margin:0;font:400 .9rem 'Public Sans',sans-serif;color:#55534c}
+.menubar .search input{color:#0c0c0e;background:transparent;border:0;border-bottom:1px solid #8a877f;border-radius:0;padding:5px 2px;width:210px;font:400 .88rem 'Public Sans',sans-serif}
+.menubar .search input::placeholder{color:#8a877f}
+.menubar .search input:focus{outline:0;border-bottom-color:#0c0c0e}
+nav.kw{display:flex;flex-wrap:wrap;gap:2px 26px;padding:6px 0 10px}
+nav.kw button{all:unset;box-sizing:border-box;cursor:pointer;padding:7px 0;font:700 .78rem 'Public Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#0c0c0e;border-bottom:2px solid transparent}
+nav.kw button:hover{border-bottom-color:#0c0c0e}
+nav.kw button[aria-pressed=true]{border-bottom-color:#0c0c0e;box-shadow:inset 0 -2px 0 #0c0c0e}
+nav.kw button:focus-visible{outline:3px solid #0c0c0e;outline-offset:2px}
+.timeline{top:140px}
+.status{margin-top:0}
+
+.mast{padding:34px 20px 26px}
+.mast h1.line{font-size:clamp(2.3rem,5.4vw,4.4rem);line-height:1.02;white-space:nowrap}
+.mast .brand{font-weight:800;font-size:1em;letter-spacing:-.025em;color:#fff}
+.mast .role{margin:12px 0 0;font:400 clamp(1rem,1.7vw,1.45rem)/1.3 'Public Sans',sans-serif;color:#eceae3}
+.kws{margin-top:14px;font-size:.64rem;letter-spacing:.18em;color:#a9a69d}
+.kws i{color:#15B3A5;font-size:1.9em}
+.hasimg .front>.kicker,.hasimg .kicker{background:#15B3A5!important;color:#0c0c0e!important}
+.hasimg .front{border-bottom-color:#15B3A5!important}
+nav.kw button:hover{border-bottom-color:#15B3A5}
+nav.kw button[aria-pressed=true]{border-bottom-color:#15B3A5;box-shadow:inset 0 -2px 0 #15B3A5}
+.timeline li.on::before{background:#15B3A5;border-color:#15B3A5}
+.tile.pm .front{background-image:var(--img)!important;background-color:#fff!important;background-size:auto 77%!important;background-position:top center!important;background-repeat:no-repeat!important;box-shadow:inset 0 0 0 1px #dedbd2}
+.tile.pm .front h3{color:#0c0c0e!important;font-size:clamp(1.1rem,1.8vw,1.5rem)!important}
+
+#mosaic .tile{grid-column:span 4;grid-row:span 1}
+#mosaic .tile.w{grid-column:span 8}
+#mosaic .tile.t{grid-row:span 2}
+#mosaic .tile.b{grid-column:span 8;grid-row:span 2}
+#mosaic.wide .tile.nar{grid-column:span 7}
+#mosaic.wide .tile.wid{grid-column:span 5}
+.tile.pm .front{box-shadow:none!important;background-size:auto 70%!important}
+
+.hasimg .front>.kicker,.hasimg .kicker{background:var(--c)!important;color:var(--on,#0c0c0e)!important}
+.hasimg .front{border-bottom-color:var(--c)!important}
+nav.kw button:hover{border-bottom-color:var(--ac,#15B3A5)}
+nav.kw button[aria-pressed=true]{border-bottom-color:var(--ac,#15B3A5);box-shadow:inset 0 -2px 0 var(--ac,#15B3A5)}
+
+
+
+.mast h1.line{font-size:clamp(2.1rem,4.9vw,4rem)!important}
+.mast .brand span{color:#15B3A5!important}
+.tile.pm .front{background-size:auto 94%!important;background-position:top center!important}
+.tile.pm .front::before{display:block!important;content:"";position:absolute;inset:0;background:linear-gradient(to top,#fff 0%,rgba(255,255,255,.92) 15%,rgba(255,255,255,0) 36%)!important}
+.tile.pm .front>.kicker,.tile.pm .front>h3{z-index:3}
+.mast .brand,.mast .brand span{color:#15B3A5!important}
+.mast .brand span{text-transform:uppercase}
+.mast .kws{margin-top:5px!important;gap:2px 8px!important}
+*{font-family:'Public Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif!important}
+
+.sec{padding:30px 0 4px}.sec h2{font:800 1.6rem 'Public Sans',sans-serif;margin:0 0 4px;border-top:4px solid #16151A;padding-top:14px}
+.lead{margin:0 0 18px;color:#55534c;font:400 1rem 'Public Sans',sans-serif}
+.pano{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ai{border:1.5px solid #16151A;border-radius:6px;padding:12px 14px;background:#fff}
+.ai h3{margin:0;font:800 1.1rem 'Public Sans',sans-serif}.ai-s{display:block;font:600 .78rem 'Public Sans',sans-serif;color:#6B4FD0;margin:2px 0 8px}
+.ai p{margin:0 0 8px;font:400 .9rem/1.4 'Public Sans',sans-serif}.ai .pr{font-weight:700}
+.bar{height:6px;background:#eee;border-radius:3px;margin:6px 0 8px}.bar i{display:block!important;height:6px!important;background:#15B3A5!important;border-radius:3px;font-style:normal}
+.srcnote{font:400 .8rem 'Public Sans',sans-serif;color:#55534c;margin:12px 0 0}
+.reals{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:28px}
+.real{border-top:4px solid #15B3A5;background:#f6f5f1;padding:0 0 14px;display:flex;flex-direction:column}.real img.shot{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top left;background:#ece9e2;border-bottom:1px solid #dcd9d1;margin-bottom:12px}.real h3{margin:0 0 6px;padding:0 16px;font:800 1.15rem 'Public Sans',sans-serif}
+.real p{margin:0 0 10px;padding:0 16px;font:400 .95rem/1.5 'Public Sans',sans-serif}
+.real .lnk{padding:0 16px;margin-top:auto}.lnk{font:700 .9rem 'Public Sans',sans-serif;color:#0b6e64;text-decoration:underline}.lnk.off{color:#77756e;text-decoration:none;font-weight:600}
+.abc .row{display:grid;grid-template-columns:34px 1fr;gap:6px;border-top:1px solid #ddd;padding:6px 0}.abc .ltr{font:800 1.3rem 'Public Sans',sans-serif;color:#6B4FD0}
+.abc dl{margin:0}.abc dt{font-weight:700}.abc dd{margin:0;color:#444}
+.faq details{border-top:1px solid #ddd;padding:8px 0}.faq summary{cursor:pointer;font-weight:700}.faq p{margin:6px 0 0}
+
+.masthead{background:#8c8c8c url(img/papier.jpg) center/cover no-repeat!important;color:#fff;box-shadow:inset 0 -10px 18px -12px rgba(0,0,0,.35)}
+.mast .brand,.mast .brand span{color:#0c0c0e!important}
+.mast .role,.kws{color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.kws span{font-weight:700}.kws i{color:#fff!important}
+
+.mast .brand,.mast .brand span{color:#2e2e30!important}
+.mast h1.line{line-height:.95!important}
+.mast .role{margin:2px 0 0!important}
+.kws{margin-top:8px!important}
+
+.ticker{background:#fff;border-bottom:1px solid #ddd;color:#111}
+.tkrow{display:flex;align-items:center;gap:10px;padding:8px 20px;font:400 .78rem 'Public Sans',sans-serif}
+.tkrow strong{font-weight:800;white-space:nowrap;color:#111}
+.tk{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.tkin{display:flex;width:max-content;animation:tk 42s linear infinite}
+.tkin span{white-space:nowrap;padding-right:90px;color:#111}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk:hover .tkin{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.tkin{animation:none}.tkin span+span{display:none}.tk{mask-image:none;-webkit-mask-image:none}.tkin span{white-space:normal}}
+
+.sections{display:flex;flex-wrap:wrap;gap:2px 30px;padding:10px 0 2px;border-bottom:1px solid #ddd}
+.sections a{font:800 .9rem 'Public Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#0c0c0e;text-decoration:none;padding:7px 0;border-bottom:3px solid transparent}
+.sections a:hover{border-bottom-color:#ccc}.sections a.on{border-bottom-color:#16151A}
+.submenu .menutop{padding-top:8px}
+.menubar.sub-off .submenu{display:none}
+.sech,.sec h2{scroll-margin-top:130px}
+.sech{font:800 1.6rem 'Public Sans',sans-serif;margin:0 0 6px;border-top:4px solid #16151A;padding-top:14px}
+#competences,#panorama,#realisations,#contact{scroll-margin-top:110px}
+.coords{list-style:none;padding:0;margin:0 0 70px;display:grid;gap:10px}
+.coords li{display:flex;gap:14px;align-items:baseline;font:400 1.1rem 'Public Sans',sans-serif}
+.coords span{font:700 .78rem 'Public Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#55534c;width:90px}
+.coords a{color:#0c0c0e;font-weight:700;text-decoration:underline;text-decoration-color:#15B3A5;text-underline-offset:4px}
+@media(max-width:560px){.sections{gap:2px 16px}.sections a{font-size:.78rem}}
+
+.sech,.sec h2{border-top:0!important;padding-top:0!important;text-transform:uppercase;letter-spacing:.08em;font-size:1.35rem!important}
+.sech::before,.sec h2::before{content:"";display:block;width:150px;height:4px;margin-bottom:12px;border-radius:0;background:#15B3A5}
+dialog{margin:auto!important}
+.tile.sm h3{font-size:1.02rem!important;line-height:1.15}
+
+.back>div:first-child{flex:1;min-height:0;display:flex;flex-direction:column}
+.back .tags{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.back p{flex:1;min-height:0;overflow:auto!important;scrollbar-width:thin}
+.back .more{flex:none}
+.tile.s .back p,.tile.t .back p{font-size:.78rem!important;line-height:1.35}
+
+.masthead{background:linear-gradient(90deg,rgba(10,10,14,.55) 0%,rgba(10,10,14,.25) 38%,rgba(10,10,14,0) 60%),url(img/soucoupe.jpg) 0% 9%/112% auto no-repeat #8c8c8c!important;min-height:clamp(230px,21vw,300px);display:flex;align-items:center}
+.masthead>*{width:100%}
+.mast .brand,.mast .brand span{color:#fff!important}
+.mast .role,.kws,.kws i{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+@media(max-width:700px){.masthead{background:linear-gradient(0deg,rgba(10,10,14,.6) 0%,rgba(10,10,14,.2) 55%,rgba(10,10,14,0) 100%),url(img/soucoupe.jpg) 62% 0/cover no-repeat #8c8c8c!important;min-height:300px;align-items:flex-end;padding-bottom:14px}}
+
+.ai{background:#ecebe8!important;border:0!important;border-radius:6px;padding:0!important;overflow:hidden}
+.ai-h{background:linear-gradient(180deg,#52555b 0%,#34363b 45%,#1f2023 100%);border-bottom:1px solid #0e0e10;box-shadow:inset 0 1px 0 rgba(255,255,255,.18);padding:10px 14px}.ai-h h3{color:var(--pt)}.ai .ai-s{color:var(--pt)!important;opacity:.92;margin:2px 0 0!important}
+.ai-b{padding:12px 14px 4px}
+.pbar{height:7px;background:#d9d7d2;border-radius:4px;margin:8px 0 10px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--pb);border-radius:4px}
+@media(min-width:701px){.mast .role,.kws{position:relative;top:30px}}
+@media(min-width:701px){.mast h1.line{position:relative;top:60px}.mast .role{top:60px!important;font-weight:600!important;text-shadow:0 1px 4px rgba(0,0,0,.8)!important}.kws{top:55px!important;margin-top:4px!important}.kws span{font-weight:800!important;text-shadow:0 1px 4px rgba(0,0,0,.85)}
+.masthead{background-image:linear-gradient(0deg,rgba(10,10,14,.55) 0%,rgba(10,10,14,0) 45%),linear-gradient(90deg,rgba(10,10,14,.55) 0%,rgba(10,10,14,.25) 38%,rgba(10,10,14,0) 60%),url(img/soucoupe.jpg)!important;background-position:0 0,0 0,0% 9%!important;background-size:100% 100%,100% 100%,112% auto!important;background-repeat:no-repeat!important}}
+.srcs{margin-top:14px;font-size:.9rem}.srcs a{color:#0b6e64;font-weight:700;text-decoration:underline}
+.back .cl{font-size:.78rem;font-weight:400;color:#fff;text-decoration:none;line-height:1.7}.back p strong{font-weight:800}
+#contact .lead{font-weight:800;color:#111;font-size:1.1rem}.coords a,.coords li{font-size:1.1rem!important}
+.timeline h2 .n7{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:none;font-weight:600;opacity:.7;margin-top:2px}
+.cvdl{font:600 .8rem 'Public Sans',sans-serif;color:inherit;text-decoration:underline;text-underline-offset:3px;opacity:.9;white-space:nowrap}.cvdl:hover{opacity:1}
+.cvhd{margin:8px 0 0;position:relative}.cvhd .cvdl{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.85)}
+.back .cvdl{display:block;margin-top:6px;color:#fff;white-space:normal}.srcs .cvdl{color:#0b6e64}
+/* Bandeau nuages */
+.masthead{background:linear-gradient(90deg,rgba(12,10,24,.6) 0%,rgba(12,10,24,.35) 40%,rgba(12,10,24,0) 65%),url(img/nuages-bandeau.jpg) center/cover no-repeat #2a1f3d!important;min-height:clamp(230px,21vw,300px)}
+@media(min-width:701px){.mast h1.line,.mast .role,.kws,.cvhd{top:20px!important}.mast .role{font-weight:600!important}}
+@media(max-width:700px){.masthead{background:linear-gradient(0deg,rgba(12,10,24,.7) 0%,rgba(12,10,24,.35) 60%,rgba(12,10,24,0) 100%),url(img/nuages-bandeau.jpg) center/cover no-repeat #2a1f3d!important}}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap mast">
+    <h1 class="line"><a class="brand" href="#top">Pierre <span>Maurel</span></a></h1>
+    <p class="role">Formateur IA, media training et communication numérique</p>
+    <p class="kws"><span>Formation à l'IA générative</span><i>·</i><span>Media training</span><i>·</i><span>Animation</span><i>·</i><span>Pédagogie</span><i>·</i><span>Communication</span></p>
+    <p class="cvhd"><a class="cvdl" href="CV_Pierre_Maurel.pdf" download>↓ Télécharger mon CV (PDF)</a></p>
+  </div>
+</header>
+<div class="ticker" role="region" aria-label="En bref"><div class="wrap tkrow"><strong>En bref :</strong><div class="tk"><div class="tkin"><span>Site internet, portfolio, créé avec l'aide de l'assistant d'intelligence artificielle Claude (société Anthropic), le mercredi 02/12/2026 à 12h30, en réponse à l'offre de poste de formateur IA générative pour France IA.</span><span aria-hidden="true">Site internet, portfolio, créé avec l'aide de l'assistant d'intelligence artificielle Claude (société Anthropic), le mercredi 02/12/2026 à 12h30, en réponse à l'offre de poste de formateur IA générative pour France IA.</span></div></div></div></div>
+<div class="menubar" id="menubar"><div class="wrap"><nav class="sections" id="sections" aria-label="Sections du site"><a href="#competences">Compétences</a><a href="#panorama">Panorama des IA</a><a href="#realisations">Réalisations IA</a><a href="#contact">Me contacter</a></nav><div class="submenu" id="submenu">
+  <div class="menutop"><p class="menuhelp">Cliquez sur une rubrique pour adapter la mosaïque.</p>
+    <label class="search"><span class="sr" style="position:absolute;left:-9999px">Rechercher</span><input id="q" type="search" placeholder="Rechercher un mot-clé" autocomplete="off"></label></div>
+  <nav class="kw" id="menu" aria-label="Rubriques"></nav>
+</div></div></div>
+
+
+<main id="top">
+
+  <section class="wrap layout" id="competences" aria-label="Compétences">
+   <div class="left">
+    <h2 class="sech">Compétences</h2>
+    <div class="status"><span id="count"></span><button id="reset" hidden>Tout voir</button></div>
+    <div id="mosaic"></div>
+    <div id="empty">Aucun article dans cette rubrique… <button class="more" id="reset2" style="font:700 .9rem 'Public Sans';border:2px solid var(--ink);background:#fff;border-radius:99px;padding:6px 14px;cursor:pointer">Tout voir</button></div>
+     </div>
+   <aside class="timeline" aria-label="Parcours de prise en main de l'IA">
+     <h2>Parcours de prise en main IA <span class="n7">(en 7 étapes)</span></h2>
+     <ol id="tl"></ol>
+   </aside>
+  </section>
+
+  <section class="wrap sec" id="panorama" aria-label="Panorama des IA"><h2>Panorama des IA</h2><p class="lead">Les principaux assistants du marché, comparés.</p><div id="panoslot"></div></section>
+  <section class="wrap sec" id="realisations" aria-label="Réalisations IA"><h2>Réalisations IA</h2><p class="lead">Ce que j'ai construit avec l'IA, pas à pas, avec Claude.</p>
+   <div class="reals">
+    <article class="real" style="border-top-color:#16151A"><img class="shot" src="img/site-attrape-reves.jpg" alt="Capture d'écran du site L'Attrape-Rêves" loading="lazy"><h3>L'Attrape-Rêves</h3><p>Recueil de 9 nouvelles de fiction littéraire originales, écrit en dyade avec Claude : un espace-temps en éternel mouvement, deux mille ans, quatre continents. Gratuit, en français, anglais et espagnol.</p><a class="lnk" href="https://lattrape-reves.com/" target="_blank" rel="noopener">lattrape-reves.com →</a></article>
+    <article class="real" style="border-top-color:#2E58C4"><img class="shot" src="img/site-geriatrie-online.jpg" alt="Capture d'écran du site Gériatrie Online" loading="lazy"><h3>Gériatrie Online</h3><p>Site d'information sur la gériatrie, pour lequel j'ai travaillé en relations presse. Je l'ai mis à jour avec Claude.</p><a class="lnk" href="https://www.geriatrieonline.org" target="_blank" rel="noopener">geriatrieonline.org →</a></article>
+    <article class="real" style="border-top-color:#E0A21A"><img class="shot" src="img/site-agenda-politique.jpg" alt="Capture d'écran du site L'Agenda Politique" loading="lazy"><h3>L'Agenda Politique</h3><p>Site citoyen sur la présidentielle 2027 : calendrier officiel, candidatures, agenda de la semaine. Conçu avec Claude et mis à jour chaque jour avec son aide.</p><a class="lnk" href="https://lagendapolitique.fr/" target="_blank" rel="noopener">lagendapolitique.fr →</a></article>
+    <article class="real" style="border-top-color:#E8552B"><img class="shot" src="img/parapluie.jpg" alt="Un homme en costume plane sous un parapluie, entouré de lettres : illustration des candidatures automatisées" loading="lazy"><h3>Candidatures automatisées</h3><p>Chaque matin, une tâche planifiée met à jour ma veille, recherche les annonces correspondant à mon profil, puis adapte mon CV et ma lettre de motivation à chaque offre. Je relis avant tout envoi.</p><span class="lnk off">Outil personnel, sans lien public</span></article>
+   </div></section>
+
+  <section class="wrap sec" id="contact" aria-label="Me contacter"><h2>Me contacter</h2><p class="lead">Pierre Maurel · Paris</p>
+   <ul class="coords"><li><span>E-mail</span><a href="mailto:maurel.pr@gmail.com">maurel.pr@gmail.com</a></li><li><span>Téléphone</span><a href="tel:+33629486510">+33 6 29 48 65 10</a></li><li><span>CV</span><a class="cvdl" href="CV_Pierre_Maurel.pdf" download>↓ Télécharger mon CV (PDF)</a></li></ul></section>
+</main>
+
+<dialog id="dlg"><div class="m-head" id="mh"><button class="close" aria-label="Fermer" id="mx">×</button><div class="kicker" id="mk"></div><h2 id="mt"></h2></div><div class="m-body"><div id="mb"></div><div class="chips" id="mc"></div></div></dialog>
+
+<script>
+/* ===== DONNÉES (exemples à remplacer) =====
+   k = mots-clés ; s = taille (s, w, t, b) ; c = couleur ; p = motif ; type = photo | lettre | texte */
+const CM={ia:'#6B4FD0',formation:'#15B3A5',animation:'#E8552B',communication:'#2E58C4',pedagogie:'#15B3A5',ressources:'#E0A21A'};
+const onC=c=>{const n=parseInt(c.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;return (0.299*r+0.587*g+0.114*b)>150?'#0c0c0e':'#fff'};
+const KW = {formation:"Formateur", animation:"Animateur", communication:"Communicant", pedagogie:"Pédagogie", ia:"IA générative", ressources:"Ressources"};
+const AIS=[
+ {n:"ChatGPT",s:"OpenAI",p:"États-Unis",d:"Nov. 2022",i:"Le chatbot qui a lancé le grand public dans l'IA générative.",o:"Go 8 € · Plus 23 € · Pro dès 100 $",v:23},
+ {n:"Claude",s:"Anthropic",p:"États-Unis",d:"Mars 2023",i:"Écriture, analyse de documents, code ; projets, connecteurs et tâches planifiées.",o:"Pro 20 $ (17 $ en annuel) · Max dès 100 $",v:20},
+ {n:"Gemini",s:"Google",p:"États-Unis",d:"Déc. 2023",i:"Intégré à Gmail, Docs et à la recherche Google ; génération d'images et de vidéo.",o:"Plus 7,99 € · Pro 21,99 € · Ultra : plusieurs centaines d'€",v:22},
+ {n:"Mistral (Le Chat / Vibe)",s:"Mistral AI",p:"France",d:"Fév. 2025 (app)",i:"Assistant européen, données hébergées dans l'UE ; entreprise fondée à Paris en 2023.",o:"Pro 14,99 € · Team 24,99 €/utilisateur",v:15},
+ {n:"Perplexity",s:"Perplexity AI",p:"États-Unis",d:"Déc. 2022",i:"Moteur de réponse : cite ses sources, donne accès à plusieurs modèles.",o:"Pro 20 $ · Max 200 $",v:20},
+ {n:"Copilot",s:"Microsoft",p:"États-Unis",d:"2023",i:"Intégré à Word, Excel, PowerPoint et Outlook.",o:"Microsoft 365 Premium 19,99 $ · Copilot pro dès ~26 € HT/utilisateur",v:20},
+ {n:"Grok",s:"xAI",p:"États-Unis",d:"Nov. 2023",i:"Assistant lié au réseau X, accès à l'actualité en direct.",o:"Lite 10 $ · SuperGrok 30 $ · Heavy 300 $",v:30},
+ {n:"DeepSeek",s:"DeepSeek (Hangzhou)",p:"Chine",d:"Janv. 2025 (app)",i:"Modèles ouverts à bas coût ; plusieurs pays en interdisent l'usage dans leurs administrations.",o:"Application gratuite",v:0}
+];
+const ABC=[
+ ["A","Agent","IA capable d'enchaîner seule plusieurs actions pour atteindre un objectif."],
+ ["A","AGI","Intelligence artificielle générale : hypothèse d'une IA égale à l'humain sur tous les sujets."],
+ ["A","API","Interface qui permet à un logiciel d'utiliser un modèle d'IA."],
+ ["B","Biais","Distorsion héritée des données d'entraînement."],
+ ["B","Benchmark","Test comparatif des modèles."],
+ ["C","Chatbot","Programme conversationnel."],
+ ["C","Contexte (fenêtre de)","Quantité de texte qu'un modèle peut garder en tête dans une conversation."],
+ ["D","Deep learning","Apprentissage profond : réseaux de neurones à nombreuses couches."],
+ ["E","Embedding","Représentation d'un texte sous forme de nombres, pour comparer les sens."],
+ ["F","Fine-tuning","Ré-entraînement d'un modèle sur des données spécifiques."],
+ ["G","GPT","Generative Pre-trained Transformer : famille de modèles d'OpenAI, devenue un nom courant."],
+ ["G","GPU","Processeur graphique, indispensable pour entraîner et faire tourner les modèles."],
+ ["H","Hallucination","Réponse plausible mais fausse, présentée avec assurance."],
+ ["I","IA générative","IA qui produit du texte, des images, du son ou de la vidéo."],
+ ["I","Inférence","Moment où le modèle répond à une demande."],
+ ["J","Jailbreak","Contournement des garde-fous d'un modèle."],
+ ["K","Knowledge cutoff","Date limite des connaissances d'un modèle, sauf recherche web."],
+ ["L","LLM","Large Language Model : grand modèle de langage, au cœur des assistants actuels."],
+ ["M","MCP","Model Context Protocol : standard pour brancher une IA à des outils et des données."],
+ ["M","Multimodal","Modèle qui traite texte, image, son."],
+ ["N","NLP","Traitement automatique du langage."],
+ ["O","Open source","Modèle dont les poids sont publiés et réutilisables."],
+ ["P","Prompt","Consigne donnée à l'IA."],
+ ["Q","Quantification","Réduction de la précision d'un modèle pour qu'il tourne sur des machines modestes."],
+ ["R","RAG","Retrieval-Augmented Generation : l'IA consulte vos documents avant de répondre."],
+ ["R","RLHF","Apprentissage par retours humains, qui rend les réponses plus utiles et plus sûres."],
+ ["S","SLM","Small Language Model : petit modèle, plus léger."],
+ ["T","Token (jeton)","Unité de texte traitée par le modèle, de l'ordre d'un mot ou d'un morceau de mot."],
+ ["T","Transformer","Architecture de réseau de neurones à l'origine des LLM."],
+ ["U","Unsupervised learning","Apprentissage non supervisé : le modèle repère seul des structures dans des données non étiquetées."],
+ ["V","Vibe coding","Programmer en décrivant ce que l'on veut à l'IA."],
+ ["W","Poids (weights)","Valeurs apprises par le modèle ; ce qui est publié dans un modèle ouvert."],
+ ["X","XAI","IA explicable : rendre compréhensibles les décisions d'un modèle."],
+ ["Y","YOLO","You Only Look Once : algorithme de détection d'objets dans une image en temps réel."],
+ ["Z","Zero-shot","Tâche réussie sans qu'aucun exemple n'ait été donné."]
+];
+const FAQ=[
+ ["Qu'est-ce que l'IA générative ?","Un programme entraîné sur de très grandes quantités de textes ou d'images, qui produit à la demande du texte, des images, du son ou du code. Il prédit la suite la plus probable ; il ne « sait » pas au sens humain."],
+ ["Par quelle IA commencer ?","Par une version gratuite de plusieurs assistants (Claude, ChatGPT, Gemini, Mistral) sur un même sujet. On garde ensuite celui dont les réponses et l'interface conviennent, avant de payer."],
+ ["Faut-il payer ?","Le gratuit suffit pour découvrir. L'abonnement standard, environ 15 à 23 € par mois selon l'assistant, lève les limites d'usage et donne accès aux fonctions avancées (voir le panorama)."],
+ ["Peut-on se fier aux réponses ?","Pas sans vérifier. Les IA peuvent se tromper avec aplomb (hallucinations). Chiffres, citations, noms et dates se contrôlent à la source."],
+ ["Mes données sont-elles protégées ?","Cela dépend de l'offre et des réglages (partage des conversations pour l'entraînement, hébergement). On évite d'y mettre des données confidentielles sans avoir lu les conditions de l'outil."],
+ ["L'IA remplace-t-elle les communicants ?","Elle prend en charge des tâches (premiers jets, synthèses, veille, reformulations). Le jugement, la relation avec les journalistes, la stratégie et la responsabilité éditoriale restent humains."],
+ ["Faut-il savoir coder ?","Non. On pilote une IA en langage courant ; savoir bien formuler une demande compte plus que la technique."],
+ ["Comment former une équipe ?","Par petites étapes : cas concrets du métier, règles d'usage communes (données, relecture, mention de l'IA), puis un référent qui partage les bonnes pratiques."]
+];
+ABC.push(
+ ["A","Alignement","Travail visant à ce que le modèle suive les intentions et les valeurs humaines."],
+ ["A","Agentique","Se dit d'un système où l'IA planifie et exécute elle-même des suites d'actions."],
+ ["C","Copilote","Assistant d'IA intégré à un logiciel de travail."],
+ ["D","Diffusion (modèle de)","Technique qui génère des images en partant de bruit et en l'affinant."],
+ ["D","Distillation","Entraîner un petit modèle à imiter un grand."],
+ ["G","Garde-fous (guardrails)","Règles et filtres qui encadrent ce que le modèle accepte et produit."],
+ ["M","MoE","Mixture of Experts : modèle composé de sous-réseaux spécialisés, dont une partie seulement travaille à chaque réponse."],
+ ["P","Prompt engineering","Art de rédiger des consignes efficaces."],
+ ["S","Skill (compétence)","Mode d'emploi réutilisable qu'on donne à une IA pour une tâche précise."],
+ ["T","Température","Réglage qui rend les réponses plus prévisibles ou plus créatives."],
+ ["T","Tokenisation","Découpage du texte en jetons avant traitement par le modèle."],
+ ["V","Vectoriel (base de données)","Base qui stocke des embeddings pour retrouver des contenus de sens proche."]
+);
+ABC.sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1],'fr'));
+const abcHTML=()=>{let L='';return '<div class="abc">'+ABC.map(([l,t,d])=>{const s=l!==L?`<span class="ltr">${l}</span>`:'<span class="ltr"></span>';L=l;return `<div class="row">${s}<dl><dt>${esc(t)}</dt><dd>${esc(d)}</dd></dl></div>`}).join('')+'</div>'};
+const faqHTML=()=>'<div class="faq">'+FAQ.map(([q,a],i)=>`<details${i?'':' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')+'</div>';
+const PC=[["#1E5FD8","#1E5FD8","#fff"],["#FF7A00","#FF7A00","#fff"],["#1FA84F","#1FA84F","#fff"],["#E91E8C","#E91E8C","#fff"],["#7B2FE0","#7B2FE0","#fff"],["#FFD400","#F2C200","#fff"],["#E5262B","#E5262B","#fff"],["#00A6A6","#00A6A6","#fff"]];
+const panoHTML=()=>'<div class="pano">'+AIS.map((a,i)=>`<article class="ai" style="--pc:${PC[i%8][0]};--pb:${PC[i%8][1]};--pt:${PC[i%8][2]}"><div class="ai-h"><h3>${esc(a.n)}</h3><span class="ai-s">${esc(a.s)} · ${esc(a.p)} · ${esc(a.d)}</span></div><div class="ai-b"><p>${esc(a.i)}</p><div class="pbar"><i style="width:${Math.max(a.v/30*100,a.v?6:0)}%"></i></div><p class="pr">${esc(a.o)}</p></div></article>`).join('')+'</div><p class="srcnote">Prix en vigueur en France ou aux États-Unis (indiqués avec leur devise), relevés en décembre 2026, hors promotions. La barre compare le prix de l\'abonnement standard, à titre indicatif. À revérifier avant toute décision.</p>';
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T = [
+ {t:"Pierre Maurel, en quelques mots…",k:["formation","ia","communication"],s:"b",kick:"Qui suis-je",back:"Communicant de métier depuis plus de 20 ans, spécialiste en communication institutionnelle, formateur en media training. Je m'intéresse à l'IA générative pour la rendre accessible à des équipes de communication. Après une année de pause dans ma carrière, comme professeur des écoles remplaçant à Paris, je me relance en auto-entrepreneur, avec des missions freelance et une formation aux IA génératives. Actuellement à la recherche de missions, de contrats, CDD ou CDI.",body:["Cette page rassemble mes compétences, un panorama des assistants d'IA et mes réalisations. Elle a été créée avec l'aide de Claude."],img:"img/photomaton.jpg",raw:1,pm:1,cv:1},
+ {t:"Formateur — media training",k:["formation","communication"],s:"w nar",kick:"Prise de parole",back:"Création et animation de formations de media training, de façon régulière depuis plus de 15 ans : messages clés, interviews, questions difficiles, mises en situation.",body:["Formations de prise de parole devant les médias : construction des messages, entraînement aux interviews presse, radio et télévision, gestion des questions pièges.","Clients : Cofidis, Normandie Aéro-Espace, Moveo (pôle de compétitivité automobile), FASTT (fonds d'action sociale du travail temporaire)…"],img:"img/visages.jpg",raw:1},
+ {t:"Animateur",k:["animation","formation"],s:"s",kick:"Animations",back:"Ateliers, tables rondes, réunions d'information interne : conception et animation régulières.",body:["Conception, conduite et animation, de façon régulière, d'ateliers, de tables rondes et de réunions d'information interne, en agence comme chez les clients."],img:"img/foule.jpg",raw:1},
+ {t:"Communication et relations presse",k:["communication","formation"],s:"s sm",kick:"Métier",back:"Relations presse, communication institutionnelle et de crise.",body:["Plus de vingt ans de communication en agence, en institution et en indépendant : stratégie, relations médias, rédaction, communication de crise, veille et e-réputation."],img:"img/machine.jpg",raw:1},
+ {t:"Pédagogie",k:["pedagogie","formation"],s:"t",kick:"Méthode",back:"Partir de cas concrets du métier, avancer par petites étapes, faire pratiquer. Une année comme professeur des écoles, à Paris.",body:["Une formation efficace commence par les usages réels des participants : leurs documents, leurs sujets, leurs contraintes. Explication courte, exercice, retour, puis règles d'usage à retenir.","Professeur des écoles pendant un an, en remplacement, dans une école élémentaire à Paris (formation Éducation nationale)."],img:"img/ampoule.jpg",raw:1},
+ {t:"Prise en main de l'IA, pas à pas",k:["ia","pedagogie"],s:"w nar",kick:"Parcours",back:"Sept étapes, de la curiosité à l'automatisation. La frise les détaille.",body:["Se renseigner, tester, s'abonner, apprendre à demander, organiser son travail, connecter ses outils, automatiser. Cliquez sur une étape dans la frise pour voir les vignettes associées."],img:"img/nuages.jpg",raw:1},
+ {t:"Abécédaire de l'IA",k:["ressources","ia"],s:"s",kick:"Lexique A–Z",back:"47 termes et sigles de A à Z : agent, token, prompt, LLM, RAG, MCP…",body:[],html:"abc",img:"img/livres.jpg",raw:1},
+ {t:"Panorama des IA",k:["ressources","ia"],s:"w nar",kick:"Comparatif",back:"Huit assistants comparés : société, pays, lancement, offres et prix d'abonnement.",body:[],html:"pano",img:"img/panorama.jpg",raw:1},
+ {t:"Questions fréquentes",k:["ressources","pedagogie"],s:"s",kick:"FAQ",back:"Les huit questions que se posent le plus souvent les débutants.",body:[],html:"faq",img:"img/soucoupe.jpg",raw:1},
+ {t:"Claude au quotidien",k:["ia"],s:"s",kick:"Usage",back:"Projets, connecteurs, tâches planifiées : l'assistant que j'utilise tous les jours.",body:["Rédaction, recherche, analyse de documents, mise en forme, et automatisation de tâches répétitives. Les réalisations plus bas en montrent des exemples."],img:"img/engrenages.jpg",raw:1},
+ {t:"Rédaction & veille avec l'IA",k:["communication","ia"],s:"s",kick:"Applications",back:"Premiers jets, synthèses, revues de presse, avec contrôle éditorial.",body:["Usages encadrés dans un travail de communication : veille, synthèses, reformulations, relecture, avec vérification systématique des faits."],img:"img/startup.jpg",raw:1},
+ {t:"Éthique & limites de l'IA",k:["ia","pedagogie"],s:"s",kick:"Repères",back:"Hallucinations, données, biais, transparence : les règles à poser d'emblée.",body:["Vérifier. Une IA peut se tromper avec aplomb : chiffres, citations, noms et dates se contrôlent à la source avant toute diffusion.","Protéger les données. On ne confie pas à un assistant des informations personnelles ou confidentielles sans connaître les conditions de l'outil. La CNIL publie des recommandations sur l'IA et le RGPD.","Être transparent. Depuis le 2 août 2026, le règlement européen sur l'IA impose d'étiqueter certains contenus générés par une IA. Un texte d'intérêt public produit sans relecture humaine doit le signaler.","Garder la main. L'IA propose ; c'est l'humain qui relit, décide et signe."],links:[{u:"https://www.cnil.fr/intelligence-artificielle",l:"CNIL : intelligence artificielle"},{u:"https://commission.europa.eu/news-and-media/news/safer-and-more-transparent-ai-2026-08-02_fr",l:"Commission européenne : une IA plus sûre et plus transparente"}],img:"img/mouton.jpg",raw:1},
+ {t:"Contact",k:["formation"],s:"s",kick:"Échangeons",back:"Pierre Maurel · Paris",backhtml:"<strong>Pierre Maurel · Paris</strong><br><a class=\"cl\" href=\"mailto:maurel.pr@gmail.com\">maurel.pr@gmail.com</a><br><a class=\"cl\" href=\"tel:+33629486510\">+33 6 29 48 65 10</a>",body:["maurel.pr@gmail.com","+33 6 29 48 65 10"],img:"img/portrait.jpg",raw:1,cv:1}
+];
+
+/* ===== RENDU ===== */
+const $=s=>document.querySelector(s), mosaic=$('#mosaic'), menu=$('#menu'), q=$('#q');
+const CVL='<a class="cvdl" href="CV_Pierre_Maurel.pdf" download>↓ Mon CV (PDF)</a>';
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+
+T.forEach((x,i)=>{x.hay=' '+norm([x.t,...x.k.map(k=>KW[k]+' '+k)].join(' ')).replace(/[^a-z0-9]+/g,' ');
+  const d=document.createElement('div');
+  d.className=`tile ${x.s} ${x.img||x.strip?'hasimg raw':''} ${x.pm?'pm':''} ${x.fit?'fit':''}`;
+  x.col=CM[x.k[0]]; d.style.setProperty('--c',x.col); d.style.animationDelay=(i%8)*30+'ms';
+  d.innerHTML=`<button class="flip" aria-label="${esc(x.t)} : retourner la case">
+    <div class="face front" ${x.img?`style="--img:url(${x.img})"`:''}>${x.type==='lettre'?`<span class="letter">${x.l}</span>`:''}
+      ${x.strip?`<div class="strip"><div class="big"></div><div class="booth"><i></i><i></i><i></i><i></i></div></div>`:''}<div class="kicker">${esc(x.kick)}</div><h3>${x.br?esc(x.t).replace(' &amp; ','<br>&amp; '):esc(x.t)}</h3></div>
+    <div class="face back"><div><div class="tags">${x.k.map(k=>KW[k]).join(' · ')}</div><p>${x.backhtml||esc(x.back)}${x.cv?CVL:''}</p></div>
+      <span class="more" role="link" tabindex="-1">Lire la suite →</span></div></button>`;
+  const btn=d.querySelector('.flip');
+  btn.addEventListener('click',e=>{ if(e.target.closest('a'))return; if(e.target.closest('.more')){open(x,d);return}
+    const n=Date.now(); if(x._t&&n-x._t<450)return; x._t=n; d.classList.toggle('flipped')});
+  btn.addEventListener('keydown',e=>{if(e.key==='Enter'&&d.classList.contains('flipped')){e.preventDefault();open(x,d)}});
+  x.el=d; mosaic.appendChild(d);
+});
+
+/* Menu de mots-clés */
+['',...Object.keys(KW)].forEach(k=>{
+  const b=document.createElement('button'); b.textContent=k?KW[k]:'Tout voir';  b.dataset.k=k; b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{q.value=k?KW[k]:'';apply();scrollTo({top:document.querySelector('.status').getBoundingClientRect().top+scrollY-document.querySelector('#menubar').offsetHeight-12,behavior:'smooth'})};
+  menu.appendChild(b);
+});
+
+
+const EXP=[
+ {id:'e1',d:'Étape 1',t:'Se renseigner',o:'Comprendre ce qu\'est une IA générative et ce qu\'elle ne sait pas faire',tiles:['Abécédaire de l\'IA','Questions fréquentes','Éthique & limites de l\'IA']},
+ {id:'e2',d:'Étape 2',t:'Explorer les IA',o:'Tester les versions gratuites de plusieurs assistants sur un même sujet',tiles:['Panorama des IA','Prise en main de l\'IA, pas à pas']},
+ {id:'e3',d:'Étape 3',t:'S\'abonner',o:'Choisir un assistant et passer à l\'offre payante pour lever les limites',tiles:['Panorama des IA','Claude au quotidien','Questions fréquentes']},
+ {id:'e4',d:'Étape 4',t:'Apprendre à demander',o:'Formuler une consigne claire : contexte, tâche, format attendu',tiles:['Prise en main de l\'IA, pas à pas','Abécédaire de l\'IA','Rédaction & veille avec l\'IA']},
+ {id:'e5',d:'Étape 5',t:'Organiser son travail',o:'Projets, consignes permanentes, documents de référence',tiles:['Claude au quotidien','Rédaction & veille avec l\'IA']},
+ {id:'e6',d:'Étape 6',t:'Connecter ses outils',o:'Brancher messagerie, agenda et fichiers pour travailler sur ses vraies données',tiles:['Claude au quotidien','Éthique & limites de l\'IA']},
+ {id:'e7',d:'Étape 7',t:'Automatiser et transmettre',o:'Tâches planifiées, agents, puis former les autres',tiles:['Claude au quotidien','Pédagogie','Formateur — media training','Animateur']}
+];
+let expSel=null;
+const tl=document.querySelector('#tl');
+EXP.forEach(e=>{const li=document.createElement('li');li.dataset.id=e.id;
+ li.innerHTML=`<button type="button" aria-pressed="false"><span class="d">${e.d}</span><span class="t">${e.t}</span><span class="o">${e.o}</span></button>`;
+ li.querySelector('button').onclick=()=>{expSel=expSel===e.id?null:e.id;if(expSel)q.value='';apply();
+   if(matchMedia('(max-width:900px)').matches&&expSel)document.querySelector('.status').scrollIntoView({behavior:'smooth'})};
+ tl.appendChild(li)});
+
+function paint(){const val=norm(q.value).trim();const key=Object.keys(KW).find(k=>norm(KW[k])===val);
+  T.forEach(x=>{const c=(key&&!expSel)?CM[key]:CM[x.k[0]];x.col=c;x.el.style.setProperty('--c',c);x.el.style.setProperty('--on',onC(c))});
+  menu.style.setProperty('--ac',key?CM[key]:'#15B3A5')}
+function apply(){
+  const words=norm(q.value).split(/\s+/).filter(Boolean); let n=0; const E=EXP.find(e=>e.id===expSel); const active=!!(words.length||E);
+  T.forEach(x=>{
+    const ok=expSel?EXP.find(e=>e.id===expSel).tiles.includes(x.t):words.every(w=>x.hay.includes(' '+w.replace(/[^a-z0-9]+/g,''))); x.ok=ok; if(ok)n++;
+    if(ok){x.el.hidden=false;x.el.classList.remove('out')}
+    else if(!x.el.hidden&&!x.el.classList.contains('out')){x.el.classList.add('out');setTimeout(()=>{if(!x.ok)x.el.hidden=true},230)}
+  });
+  paint();
+  const val=norm(q.value).trim();
+  menu.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(norm(b.textContent)===val||(!val&&b.dataset.k===''))));
+  tl.querySelectorAll('li').forEach(li=>{const on=li.dataset.id===expSel;li.classList.toggle('on',on);li.firstChild.setAttribute('aria-pressed',on)});
+  if(E)menu.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));
+  $('#count').textContent=E?`${n} article${n>1?'s':''} · ${E.t}`:words.length?`${n} article${n>1?'s':''} dans la rubrique « ${q.value.trim()} »`:`Retournez une vignette pour lire la suite.`;
+  $('#reset').hidden=!active; $('#empty').style.display=n?'none':'block';
+}
+q.addEventListener('input',()=>{expSel=null;apply()}); $('#reset').onclick=$('#reset2').onclick=()=>{q.value='';expSel=null;apply()};
+
+/* Colonnes carrées */
+function size(){const w=mosaic.clientWidth,cols=w>1000?6:w>700?5:w>460?4:2;
+  mosaic.style.setProperty('--cols',cols*4);mosaic.classList.toggle('wide',cols>=5);mosaic.style.setProperty('--u',((w-10*(cols-1))/cols)+'px')}
+addEventListener('resize',size); size(); apply(); document.querySelector('#panoslot').innerHTML=panoHTML();
+
+
+/* Sections : surbrillance et sous-menu */
+(function(){const ids=['competences','panorama','realisations','contact'],links=[...document.querySelectorAll('#sections a')],mb=document.querySelector('#menubar');
+ function upd(){let cur=ids[0];const y=mb.offsetHeight+80;ids.forEach(i=>{const e=document.getElementById(i);if(e&&e.getBoundingClientRect().top<=y)cur=i});
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur='contact';
+  links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));mb.classList.toggle('sub-off',cur!=='competences')}
+ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+ links.forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();
+   const off=(a.getAttribute('href')==='#competences'?mb.offsetHeight:mb.offsetHeight-document.querySelector('#submenu').offsetHeight)+26;
+   scrollTo({top:t.getBoundingClientRect().top+scrollY-off,behavior:'smooth'})}))})();
+
+
+/* Modale */
+const dlg=$('#dlg');
+function open(x){ $('#mh').style.setProperty('--c',x.col); $('#mh').style.setProperty('--fg','#fff');
+  $('#mk').textContent=x.kick; $('#mt').textContent=x.t;
+  $('#mb').innerHTML=[x.back,...x.body].map(p=>`<p>${esc(p)}</p>`).join('')+(x.html==='abc'?abcHTML():x.html==='pano'?panoHTML():x.html==='faq'?faqHTML():'')+(x.cv?'<p class="srcs">'+CVL+'</p>':'')+(x.links?'<p class="srcs">Pour aller plus loin : '+x.links.map(k=>`<a href="${k.u}" target="_blank" rel="noopener">${esc(k.l)} →</a>`).join(' · ')+'</p>':'');
+  $('#mc').innerHTML=x.k.map(k=>`<span>${KW[k]}</span>`).join(''); dlg.showModal(); }
+$('#mx').onclick=()=>dlg.close(); dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+</script>
+</body>
+</html>
